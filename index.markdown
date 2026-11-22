@@ -34,6 +34,54 @@ layout: home
 	width: 68%;
 }
 
+.news-list {
+    list-style: none;
+    margin: 0 0 16px;
+    padding: 0;
+}
+
+.news-list li {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: 0 1.25rem;
+    padding: 7px 0;
+    line-height: 1.5;
+}
+
+.news-list time {
+    color: #666;
+    font-size: 0.9em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    padding-top: 2px;
+}
+
+.news-list .news-text {
+    overflow-wrap: anywhere;
+}
+
+.news-archive {
+    margin-bottom: 28px;
+}
+
+.news-archive summary {
+    cursor: pointer;
+    color: #666;
+    font-size: 0.9em;
+    margin-bottom: 8px;
+}
+
+.news-archive summary:hover {
+    color: #111;
+}
+
+@media (max-width: 480px) {
+    .news-list li {
+        grid-template-columns: 4.75rem minmax(0, 1fr);
+        column-gap: 0.75rem;
+    }
+}
+
 </style>
 
 
@@ -52,6 +100,29 @@ layout: home
 
 <div style="clear: both;"> </div>
 
+
+# News
+
+<ul class="news-list">
+  <li><time datetime="2026-10">Oct 2026</time><div class="news-text"><a href="/papers/2026/s2mdf/">S2MDF</a> and <a href="https://eseiler18.github.io/projects/fcso/">Flow-Corrected Shape Optimization</a> accepted at <strong>NeurIPS</strong>! Also named a <strong>Top Reviewer</strong> (top 8%).</div></li>
+  <li><time datetime="2026-08">Aug 2026</time><div class="news-text">New preprint on <a href="https://arxiv.org/abs/2608.23410">photorealistic novel view synthesis of faces</a>, from my Meta internship.</div></li>
+  <li><time datetime="2025-12">Dec 2025</time><div class="news-text"><a href="/papers/2025/hrudf/">HRUDF</a> at <strong>NeurIPS</strong>, and received the <strong>EPFL Teaching Excellence Award</strong>.</div></li>
+  <li><time datetime="2025-06">Jun 2025</time><div class="news-text">Joined <strong>Meta Reality Labs</strong> as a research intern in the Codec Avatars team.</div></li>
+</ul>
+
+<details class="news-archive">
+<summary>Older news (2020–2024)</summary>
+
+<ul class="news-list">
+  <li><time datetime="2024-10">Oct 2024</time><div class="news-text"><a href="/papers/2024/nsdudf/">Neural Surface Detection</a> at <strong>ECCV</strong>. New preprint on <a href="https://arxiv.org/abs/2410.22422">Gradient Distance Function</a>.</div></li>
+  <li><time datetime="2022-12">Dec 2022</time><div class="news-text">Received the <strong>EPFL IC Distinguished Service Award</strong>.</div></li>
+  <li><time datetime="2022-10">Oct 2022</time><div class="news-text"><a href="https://bguillard.github.io/meshudf/">MeshUDF</a> at <strong>ECCV</strong>.</div></li>
+  <li><time datetime="2021-09">Sep 2021</time><div class="news-text">Started my <strong>PhD at EPFL's CVLab</strong> with Pascal Fua and an <strong>EDIC Fellowship</strong>.</div></li>
+  <li><time datetime="2020-12">Dec 2020</time><div class="news-text"><a href="https://github.com/CVLAB-Unibo/compass">Compass</a>, based on my master's thesis, at <strong>NeurIPS (main track)</strong>.</div></li>
+  <li><time datetime="2020-03">Mar 2020</time><div class="news-text">Graduated <strong>summa cum laude in Computer Engineering</strong> from the University of Bologna. <a href="https://amslaurea.unibo.it/20197/1/Learning%20a%20Local%20Reference%20Frame%20for%20Point%20Clouds%20using%20Spherical%20CNNs.pdf">Master's thesis</a>.</div></li>
+</ul>
+
+</details>
 
 # Publications
 *(full list on [scholar](https://scholar.google.com/citations?user=UxEI4sQAAAAJ&hl=en))*
