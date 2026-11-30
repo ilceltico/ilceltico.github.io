@@ -19,13 +19,12 @@
 # in the templates via {{ site.myvariable }}.
 
 title: Federico Stella
-email: federico.stella@epfl.ch
+email: federico.stella95@gmail.com
 description: >- # this means to ignore newlines until "baseurl:"
-  PhD student at EPFL, Switzerland. Computer Vision Laboratory (prof. Pascal Fua).
-  Research on 3D computer vision, neural implicit surfaces, and Signed and Unsigned Distance Fields (SDFs, UDFs).
+  PhD student at EPFL's Computer Vision Laboratory (prof. Pascal Fua), former Research Scientist Intern at Meta Reality Labs.
+  Research on 3D computer vision: 3D reconstruction, novel view synthesis, Gaussian Splatting, and neural implicit surfaces (SDFs, UDFs).
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://ilceltico.github.io" # the base hostname & protocol, used for absolute links in link previews
-twitter_username: ilceltico95
 github_username:  ilceltico
 linkedin_username: federicostella95
 
