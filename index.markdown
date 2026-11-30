@@ -6,32 +6,58 @@ layout: home
 ---
 
 <style>
-/* Split the screen in half */
+/* Intro: text on the left, photo on the right, top edges aligned */
+.intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 40px;
+    align-items: start;
+    margin-bottom: 30px;
+}
+.intro-text > :last-child {
+    margin-bottom: 0;
+}
+.intro-photo {
+    margin-top: 8px; /* lines the photo up with the top of "Hello!" */
+}
+.intro-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+/* Publications: thumbnail on the left, description on the right */
 .split {
     display: block;
     height: 100%;
-    width: 50%;
-  }
-  
-  /* Control the left side */
+}
 .left {
-    float:left;
-    margin:5px; 
+    float: left;
+    margin: 5px 0;
 }
-  
-/* Control the right side */
 .right {
-    float:right;
-    margin:5px; 
+    float: right;
+    margin: 5px 0;
 }
-
 .small {
-	/* width: 26%;  */
-	width: 26%;
+    width: 26%;
 }
-
 .big {
-	width: 68%;
+    width: 68%;
+}
+/* Every thumbnail in the same 4:3 box, shown whole (never cropped) */
+.split.small > div {
+    aspect-ratio: 4 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.split.small img,
+.split.small video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
 }
 
 .news-list {
@@ -82,21 +108,50 @@ layout: home
     }
 }
 
+/* Phones: stack the photo/text and thumbnail/description columns */
+@media (max-width: 600px) {
+    .intro {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    /* Photo above the text, small and centred, so the intro shows on the first screen */
+    .intro-photo {
+        order: -1;
+        width: 170px;
+        margin: 0 auto;
+    }
+    .split,
+    .split.small,
+    .split.big {
+        float: none;
+        width: 100%;
+        height: auto;
+        margin: 0 0 12px;
+    }
+    /* Paper thumbnails: centred, not full-screen */
+    .split.small > div {
+        max-width: 320px;
+        margin: 0 auto;
+    }
+    .split.big h2 {
+        font-size: 1.3rem;
+        margin-bottom: 8px;
+    }
+}
+
 </style>
 
 
-<div>
-    <div class="split right" style="width: 40%">
-        <div>
-        <img id="pp" src="/assets/3B8A0921.jpg" alt="Federico Stella" />
-        </div>
-    </div>
-    <div class="split left" style="text-align: justify; text-justify: inter-word;">
+<div class="intro">
+    <div class="intro-text">
     	<h1>Hello!</h1>
         <p>I am Federico, a PhD student at <b><a href="https://www.epfl.ch/"> EPFL</a></b> in Lausanne, Switzerland. I work on 3D Computer Vision in <b><a href="http://cvlab.epfl.ch">EPFL’s CVLab</a></b>, supervised by <b><a href="https://scholar.google.com/citations?user=kzFmAkYAAAAJ&hl=en&oi=ao">Prof. Pascal Fua</a></b>. I work mainly on 3D reconstruction, neural implicit representations (signed and unsigned distance fields, great for tricky surfaces like garments), differentiable meshing, novel view synthesis and Gaussian Splatting.</p>
         <p>In 2025 I spent six months at <b>Meta Reality Labs</b> as a Research Scientist Intern in the Codec Avatars team, working on <a href="https://arxiv.org/abs/2608.23410">photorealistic novel view synthesis of human faces</a>. Back at EPFL, I also supervise students and teach whenever I can, both of which I particularly love!</p>
         <p><b>I'm graduating in 2027 and I'm on the job market</b>, in both industry and academia. Here's my <a href="/assets/CV-FedericoStella.pdf">resume</a>, and feel free to reach out at <a href="mailto:federico.stella95@gmail.com">federico.stella95@gmail.com</a>!</p>
-        Apart from research, I love beach tennis (as clear from the pic on the right), bouldering, photography, and I play a bit of music (guitar, drums, sing). If you want to see my research, it's below; if you want to see my pics and music, here's my <a href="https://www.youtube.com/@federicostella95">YouTube</a> and <a href="https://www.instagram.com/ilceltico/">Instagram</a> :)
+        <p>Apart from research, I love beach tennis (as clear from the pic), bouldering, photography, and I play a bit of music (guitar, drums, sing). If you want to see my research, it's below; if you want to see my pics and music, here's my <a href="https://www.youtube.com/@federicostella95">YouTube</a> and <a href="https://www.instagram.com/ilceltico/">Instagram</a> :)</p>
+    </div>
+    <div class="intro-photo">
+        <img src="/assets/profile.jpg" width="600" height="1071" alt="Federico Stella playing beach tennis" />
     </div>
 </div>
 
@@ -160,6 +215,30 @@ layout: home
 <div>
     <div class="split left small">
         <div>
+            <img src="/assets/fcso_thumb.gif" alt="FCSO optimizing a car shape" />
+        </div>
+    </div>
+    <div class="split right big">
+    	<h2>Flow-Corrected Shape Optimization: Taming Manifold Drift in High-Dimensional 3D Models</h2>
+        <p><a class="page-link" href="https://eseiler18.github.io/">Emilien Seiler</a>,
+        <a class="page-link" href="https://scholar.google.com/citations?hl=en&user=f2LbcbAAAAAJ">Nicolas Talabot</a>,
+        <a class="page-link" href="https://scholar.google.com/citations?user=T2e15wkAAAAJ&hl=en">Yingxuan You</a>,
+        <a class="page-link" href="https://scholar.google.com/citations?user=UxEI4sQAAAAJ&hl=en">Federico Stella</a>,
+        <a class="page-link" href="https://scholar.google.com/citations?user=kzFmAkYAAAAJ&hl=en">Pascal Fua</a>; at NeurIPS 2026 </p>
+        <p><b>
+            <a href="https://eseiler18.github.io/projects/fcso/">[Project Page]</a>
+        	<a href="https://arxiv.org/abs/2608.07199">[Paper]</a>
+        	<a href="https://github.com/eseiler18/fcso">[Code]</a>
+        </b></p>
+        <p>Optimizing shapes in the latent space of large 3D generative models makes them drift away from valid shapes. FCSO alternates free gradient steps with a flow-matching correction that brings the shape back onto the manifold.</p>
+    </div>
+</div>
+
+<div style="clear: both;"> </div>
+
+<div>
+    <div class="split left small">
+        <div>
             <img id="pp" src="/assets/hrudf_thumb.gif" />
         </div>
     </div>
@@ -209,7 +288,9 @@ layout: home
 <div>
     <div class="split left small">
         <div>
-        <img id="pp" src="/assets/meshudf.gif" />
+        <video width="100%" muted autoplay loop playsinline>
+                <source src="/assets/meshudf_thumb.mp4" type="video/mp4">
+            </video>
         </div>
     </div>
     <div class="split right big">
