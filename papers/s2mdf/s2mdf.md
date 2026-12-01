@@ -55,8 +55,8 @@ image: /assets/previews/s2mdf.jpg
     <div class="div_rounded_corners" style="width: 220px;"><a href="https://youtu.be/Fm-X_E88Es8" style="color: #fdfdfd;">
         &#9654; Video (5 min)
     </a></div>
-    <div class="div_rounded_corners" style="width: 220px;"><a style="color: #fdfdfd;">
-        <i class="ai ai-arxiv"></i> Poster - Coming Soon
+    <div class="div_rounded_corners" style="width: 220px;"><a href="/papers/s2mdf/assets/NeurIPS 2026 poster.pdf" style="color: #fdfdfd;">
+        <i class="ai ai-arxiv"></i> Poster (NeurIPS 2026)
     </a></div>
     <div class="div_rounded_corners" style="width: 220px;"><p style="color: #fdfdfd;"><object data="/assets/github_logo.svg"></object>
         <a style="color: #fdfdfd;">Code - Coming Soon</a>
